@@ -75,7 +75,10 @@ export function buildNatalChartSvg(planetResults, subtitle = '') {
     for (let j = i + 1; j < planetResults.length; j++) {
       const p1 = planetResults[i];
       const p2 = planetResults[j];
-      const diff = Math.abs(p1.raw - p2.raw);
+      const angle1 = ((p1.raw % 360) + 360) % 360;
+      const angle2 = ((p2.raw % 360) + 360) % 360;
+
+      const diff = Math.abs(angle1 - angle2);
       const aspectDiff = Math.min(diff, 360 - diff);
 
       let aspectColor = null;
