@@ -84,7 +84,7 @@ function buildFallbackHoroscope(period, transitData) {
  * Вызывает Gemini API с таймаутом.
  */
 async function callGeminiModel({ apiKey, model, systemPrompt, userPrompt, timeoutMs = 15000 }) {
-  const url = `https://googleapis.com{model}:generateContent?key=${apiKey}`;
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
 
@@ -177,7 +177,7 @@ export async function generateHoroscopeText({
     `Активные транзиты:\n${transitsSummary}`,
   ].join('\n\n');
 
-  const models = ['gemini-2.5-flash', 'gemini-2.5-flash-lite'];
+  const models = ['gemini-3.5-flash', 'gemini-3.5-flash-lite'];
   let resultText = null;
 
   for (const model of models) {
